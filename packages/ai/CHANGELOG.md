@@ -1,5 +1,30 @@
 # @tanstack/ai
 
+## 1.15.0
+
+### Minor Changes
+
+- [#2432](https://github.com/TanStack/ai/pull/2432) [`7b7dc89`](https://github.com/TanStack/ai/commit/7b7dc892865191c21f3b80a1e5b404ba2addb987) - Surface the messages Claude Code adds to the conversation itself, such as the body of a Skill the model loads. The adapter dropped them, so no middleware or log could see text the model read. Each now becomes a CUSTOM `claude-code.synthetic-message` event (`SYNTHETIC_MESSAGE_EVENT`) with the message's `content` as the CLI sent it, typed as `ClaudeCodeSyntheticMessageEvent` in `KnownCustomEvent`.
+
+- [#2445](https://github.com/TanStack/ai/pull/2445) [`f27a6aa`](https://github.com/TanStack/ai/commit/f27a6aa1c61ded102549fc0544aa7871ec62dc53) - Add `openaiCompatibleTranscription` for speech-to-text models on OpenAI-compatible endpoints. Accept `Uint8Array` audio in `generateTranscription`.
+
+- [#2241](https://github.com/TanStack/ai/pull/2241) [`19912ac`](https://github.com/TanStack/ai/commit/19912aca1df5006c0c12afcd2d32fb3af9ff3502) - MCP host completeness: multimodal resource blobs, `attachResources` / `prompts` / `maxTools` on `chat({ mcp })`, OAuth redirect helpers, and UI recipes for MCP interrupts.
+
+- [#1934](https://github.com/TanStack/ai/pull/1934) [`d808481`](https://github.com/TanStack/ai/commit/d808481896f7fc5e5dfc2bceaaf26328bfe9292e) - Connection adapters now send the AG-UI `protocolVersion` (`"1.0"`) in the `RunAgentInput` request body, as the AG-UI spec asks. `@tanstack/ai/client` re-exports `PROTOCOL_VERSION`.
+
+- [#2414](https://github.com/TanStack/ai/pull/2414) [`a244a07`](https://github.com/TanStack/ai/commit/a244a0763c606a3bcf2be31bcecbf08222a7fb1f) - Chat middleware has a new `onSubagentUsage` hook. It runs one time for each child that an agent tool call started, when that child ends, with `subagentRunId`, `name`, and the summed `usage` of the child. `onUsage` still reports the model calls of the parent only, so a cost tracker on the parent can now count the children too.
+
+### Patch Changes
+
+- [#2467](https://github.com/TanStack/ai/pull/2467) [`ab9f96c`](https://github.com/TanStack/ai/commit/ab9f96cd90fae45c73e7de369284f7a233530ee3) - Reset OpenRouter Chat Completions reasoning lifecycle state after closing a reasoning block so interleaved reasoning deltas open a fresh balanced `REASONING_START`/`REASONING_END` pair, and flush/reset `StreamProcessor` text segment state when a new thinking part is appended after text so visible text is not duplicated.
+
+- [#2456](https://github.com/TanStack/ai/pull/2456) [`a555ae8`](https://github.com/TanStack/ai/commit/a555ae87c5b9aa80bee92520f7f452a4da0b9bee) - Defer default partial JSON parsing of streamed tool-call arguments in `StreamProcessor` until `parsedArguments` is read, avoiding quadratic re-parsing across `TOOL_CALL_ARGS` deltas while preserving eager timing for custom `jsonParser` instances.
+
+- [#2494](https://github.com/TanStack/ai/pull/2494) [`40f3c67`](https://github.com/TanStack/ai/commit/40f3c6711133a30fe55bbd265075c12624584085) - List `null` in the enum of an optional enum field when structured output makes it nullable. The conversion added `"null"` to the field's `type` but not to its `enum`, so a schema with `z.enum([...]).optional()` went out as `type: ['string', 'null']` with an enum of strings only. Anthropic answers such a request with a 400 ("Enum value 'added' does not match declared type ['string','null']"). `@tanstack/openai-base` already lists `null`, so OpenAI requests did not change.
+
+- Updated dependencies [[`60440e0`](https://github.com/TanStack/ai/commit/60440e01eaf52ad00d01cd7af8b7411bb05c3f31)]:
+  - @tanstack/ai-utils@1.2.0
+
 ## 1.14.0
 
 ### Minor Changes

@@ -1,5 +1,25 @@
 # @tanstack/ai-client
 
+## 1.6.0
+
+### Minor Changes
+
+- [#1934](https://github.com/TanStack/ai/pull/1934) [`d808481`](https://github.com/TanStack/ai/commit/d808481896f7fc5e5dfc2bceaaf26328bfe9292e) - Connection adapters now send the AG-UI `protocolVersion` (`"1.0"`) in the `RunAgentInput` request body, as the AG-UI spec asks. `@tanstack/ai/client` re-exports `PROTOCOL_VERSION`.
+
+### Patch Changes
+
+- [#2468](https://github.com/TanStack/ai/pull/2468) [`a74a234`](https://github.com/TanStack/ai/commit/a74a2340c52511d6281855548615f8dae121003d) - `reload()` now ignores chunks that the replaced stream sends after the reload, also when `stop()` ran first. The old answer no longer comes back next to the new answer. When the new run reuses the old message id, a late chunk of the old run no longer cuts off the rest of the new answer.
+
+- [#2446](https://github.com/TanStack/ai/pull/2446) [`aab2fd5`](https://github.com/TanStack/ai/commit/aab2fd5b9e1cf6902857a9de1b46eb41c09b22d6) - When the answer to a client-tool interrupt does not go through (the server refuses it, or the request fails), the client now removes that answer from the messages. The `tool-call` part goes back to `input-complete` with no `output`, and its `tool-result` part is removed. A later successful `retryInterrupts()` puts the answer back.
+
+- [#2493](https://github.com/TanStack/ai/pull/2493) [`72430e0`](https://github.com/TanStack/ai/commit/72430e01b8ab7cfe1fdb0de2610fbba87d69ef1e) - `ChatClient` now sends one continuation request for each round of client tool results. Before this fix, two or more client tools could finish in the same round. If the continuation run then ended with a bare `RUN_FINISHED` (`finishReason: 'stop'`) and no assistant message, the client sent the same continuation a second time.
+
+- [#2480](https://github.com/TanStack/ai/pull/2480) [`1482dd6`](https://github.com/TanStack/ai/commit/1482dd63cb7c4ffb239f8c1a16272ee6e8072e67) - Keep the original client tool result for `retryInterrupts()` when the server returns the same pending batch after a transport failure.
+
+- Updated dependencies [[`7b7dc89`](https://github.com/TanStack/ai/commit/7b7dc892865191c21f3b80a1e5b404ba2addb987), [`f27a6aa`](https://github.com/TanStack/ai/commit/f27a6aa1c61ded102549fc0544aa7871ec62dc53), [`19912ac`](https://github.com/TanStack/ai/commit/19912aca1df5006c0c12afcd2d32fb3af9ff3502), [`ab9f96c`](https://github.com/TanStack/ai/commit/ab9f96cd90fae45c73e7de369284f7a233530ee3), [`d808481`](https://github.com/TanStack/ai/commit/d808481896f7fc5e5dfc2bceaaf26328bfe9292e), [`a555ae8`](https://github.com/TanStack/ai/commit/a555ae87c5b9aa80bee92520f7f452a4da0b9bee), [`40f3c67`](https://github.com/TanStack/ai/commit/40f3c6711133a30fe55bbd265075c12624584085), [`a244a07`](https://github.com/TanStack/ai/commit/a244a0763c606a3bcf2be31bcecbf08222a7fb1f), [`60440e0`](https://github.com/TanStack/ai/commit/60440e01eaf52ad00d01cd7af8b7411bb05c3f31)]:
+  - @tanstack/ai@1.15.0
+  - @tanstack/ai-utils@1.2.0
+
 ## 1.5.1
 
 ### Patch Changes

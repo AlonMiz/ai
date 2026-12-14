@@ -1,5 +1,23 @@
 # @tanstack/ai-openrouter
 
+## 1.4.0
+
+### Minor Changes
+
+- [#2368](https://github.com/TanStack/ai/pull/2368) [`5b542e2`](https://github.com/TanStack/ai/commit/5b542e2b8bc8796729a613518d65850bf80999b8) - Add OpenRouter speech-to-text adapters with base64 audio input, transcription options, timestamps, and billed usage and cost.
+
+### Patch Changes
+
+- [#2466](https://github.com/TanStack/ai/pull/2466) [`6e67bc7`](https://github.com/TanStack/ai/commit/6e67bc731b12a46e1f9590436d6245c19ad99f01) - Report a stream that ends without a finish reason as `RUN_ERROR`, keeping any already-delivered text. An empty stream now emits one `RUN_STARTED` and one `RUN_ERROR` instead of no events.
+
+- [#2467](https://github.com/TanStack/ai/pull/2467) [`ab9f96c`](https://github.com/TanStack/ai/commit/ab9f96cd90fae45c73e7de369284f7a233530ee3) - Reset OpenRouter Chat Completions reasoning lifecycle state after closing a reasoning block so interleaved reasoning deltas open a fresh balanced `REASONING_START`/`REASONING_END` pair, and flush/reset `StreamProcessor` text segment state when a new thinking part is appended after text so visible text is not duplicated.
+
+- [#2072](https://github.com/TanStack/ai/pull/2072) [`aebd902`](https://github.com/TanStack/ai/commit/aebd9025f7290d1a4d8ee7e911590b668e20fbff) - Update model metadata from OpenRouter API
+
+- Updated dependencies [[`7b7dc89`](https://github.com/TanStack/ai/commit/7b7dc892865191c21f3b80a1e5b404ba2addb987), [`f27a6aa`](https://github.com/TanStack/ai/commit/f27a6aa1c61ded102549fc0544aa7871ec62dc53), [`19912ac`](https://github.com/TanStack/ai/commit/19912aca1df5006c0c12afcd2d32fb3af9ff3502), [`ab9f96c`](https://github.com/TanStack/ai/commit/ab9f96cd90fae45c73e7de369284f7a233530ee3), [`d808481`](https://github.com/TanStack/ai/commit/d808481896f7fc5e5dfc2bceaaf26328bfe9292e), [`a555ae8`](https://github.com/TanStack/ai/commit/a555ae87c5b9aa80bee92520f7f452a4da0b9bee), [`40f3c67`](https://github.com/TanStack/ai/commit/40f3c6711133a30fe55bbd265075c12624584085), [`a244a07`](https://github.com/TanStack/ai/commit/a244a0763c606a3bcf2be31bcecbf08222a7fb1f), [`60440e0`](https://github.com/TanStack/ai/commit/60440e01eaf52ad00d01cd7af8b7411bb05c3f31)]:
+  - @tanstack/ai@1.15.0
+  - @tanstack/ai-utils@1.2.0
+
 ## 1.3.0
 
 ### Minor Changes

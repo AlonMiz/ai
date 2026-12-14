@@ -1,5 +1,19 @@
 # @tanstack/ai-gemini
 
+## 1.7.0
+
+### Minor Changes
+
+- [#2449](https://github.com/TanStack/ai/pull/2449) [`5614d82`](https://github.com/TanStack/ai/commit/5614d82d8c75f65ba33d5f11ec55110568775b2b) - `geminiSpeech` accepts `gemini-3.8-flash-tts` and `gemini-3.8-flash-lite-tts`, and a new `modelOptions.speechMetadata.style` option. The adapter sends a non-empty `style` as `speechMetadata` on the text part of the request, for example `"whispered, nervous"`. On Vertex AI and Gemini Enterprise, the adapter rejects `style` before the request. The Gemini 3.8 TTS models take one voice: their capabilities have no `maxSpeakers`, and the adapter rejects `multiSpeakerVoiceConfig` and `systemInstruction` for them before the request. Their `modelOptions` type has neither option.
+
+### Patch Changes
+
+- [#2313](https://github.com/TanStack/ai/pull/2313) [`16c32d9`](https://github.com/TanStack/ai/commit/16c32d92308fe39075522b30896bdc41c7bcafae) - In Vertex AI and Gemini Enterprise mode, Interactions requests now keep `httpOptions.timeout` when the caller passes an abort signal. This covers `geminiImage()`, Omni video jobs and their status polls, and the Interactions text adapters. With an API key, a timeout with an abort signal is again retried and reported as a timeout, not as an abort.
+
+- Updated dependencies [[`7b7dc89`](https://github.com/TanStack/ai/commit/7b7dc892865191c21f3b80a1e5b404ba2addb987), [`f27a6aa`](https://github.com/TanStack/ai/commit/f27a6aa1c61ded102549fc0544aa7871ec62dc53), [`19912ac`](https://github.com/TanStack/ai/commit/19912aca1df5006c0c12afcd2d32fb3af9ff3502), [`ab9f96c`](https://github.com/TanStack/ai/commit/ab9f96cd90fae45c73e7de369284f7a233530ee3), [`d808481`](https://github.com/TanStack/ai/commit/d808481896f7fc5e5dfc2bceaaf26328bfe9292e), [`a555ae8`](https://github.com/TanStack/ai/commit/a555ae87c5b9aa80bee92520f7f452a4da0b9bee), [`40f3c67`](https://github.com/TanStack/ai/commit/40f3c6711133a30fe55bbd265075c12624584085), [`a244a07`](https://github.com/TanStack/ai/commit/a244a0763c606a3bcf2be31bcecbf08222a7fb1f), [`60440e0`](https://github.com/TanStack/ai/commit/60440e01eaf52ad00d01cd7af8b7411bb05c3f31)]:
+  - @tanstack/ai@1.15.0
+  - @tanstack/ai-utils@1.2.0
+
 ## 1.6.0
 
 ### Minor Changes
